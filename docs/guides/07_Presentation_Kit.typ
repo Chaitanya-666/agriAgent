@@ -1,4 +1,4 @@
-// AgriAgent presentation kit: showcase to Prof. Dhore on 7 Dec, external examiners on 9/10 Dec 2026.
+// AgriAgent presentation kit: report + presentation check by the co-guide on Mon 7 Dec 9:30, final presentation (project stage 1) Tue 8 Dec 10:00.
 // One source, two PDFs:
 //   typst compile --root .. --input who=team 07_Presentation_Kit.typ 07_Presentation_Kit_Team.pdf
 //   typst compile --root .. --input who=me   07_Presentation_Kit.typ 07_Presentation_Kit_Chaitanya.pdf
@@ -45,7 +45,7 @@
 #set text(10pt)
 #set par(leading: 0.55em)
 #note(title: "If you read only one page, read this one")[
-*7 Dec:* showcase to Prof. Dhore. *9 or 10 Dec:* the external examiners see the presentation, the demo and the black book.
+*Mon 7 Dec, 9:30, AR VR Lab:* Prof. Saurabh Dalvi (co-guide, with Prof. Dhore) checks the presentation and the report; *bring a printed report*. *Tue 8 Dec, 10:00:* final presentation of project stage 1: the presentation, the demo and the black book.
 Each student gets at most *15 min to present + 5–10 min of questions* (department rule), using the same
 30-slide deck: `docs/slides/AgriAgent_FYP_Presentation.pptx`. The black book is
 `docs/report_latex/main.pdf` (52 pages). Everything below quotes those two files.
@@ -427,10 +427,10 @@ Questions will still come to you on anything (you are the lead). Use the numbers
   columns: (auto, 1fr),
   [When], [What],
   [*Now – 22 Nov*], [End-sem exams come first. 20 minutes a day: one Part of the master guide (A, then B).],
-  [*28 Nov – 6 Dec*], [Your 9 slide cards aloud with the deck open; then the 16 questions without looking; one timed run of your slides.],
-  [*7 Dec*], [Showcase to Prof. Dhore. Note every change he asks for and send it to me; I update the report, deck and guides.],
-  [*8 Dec*], [Print and bind after his approval: one per student + guide + department = 6. Signatures only on the Statement of Candidate (students) and the approval/certificate pages (supervisor, HoD, two examiners).],
-  [*9 or 10 Dec*], [Before your slot: page 1 and the 16 questions once; laptop charged, deck in presenter view.],
+  [*3 – 6 Dec*], [Your 9 slide cards aloud with the deck open; then the 16 questions without looking; one timed run of your slides. *By 6 Dec:* print one review copy of the report (unbound is fine) for 7 Dec.],
+  [*Mon 7 Dec, 9:30*], [AR VR Lab: Prof. Dalvi checks the presentation and the printed report. Note every change asked for and send it to me the same morning; I update the report, deck and guides.],
+  [*Mon 7 Dec, evening*], [Print and bind after approval: one per student + guide + department = 6. Signatures only on the Statement of Candidate (students) and the approval/certificate pages (supervisor, HoD, two examiners).],
+  [*Tue 8 Dec, 10:00*], [Final presentation. Before it: page 1 and the 16 questions once; laptop charged, deck in presenter view.],
 )
 ] else [
 = Your part and what you may claim

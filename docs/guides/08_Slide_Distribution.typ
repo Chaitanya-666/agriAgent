@@ -1,9 +1,9 @@
-// Who presents which slide at the FYP presentations (7 Dec to Prof. Dhore, 9/10 Dec to the examiners), and where every file lives.
+// Who presents which slide at the FYP presentations (check by the co-guide Mon 7 Dec 9:30, final presentation Tue 8 Dec 10:00), and where every file lives.
 //   typst compile --root .. 08_Slide_Distribution.typ 08_Slide_Distribution.pdf
 #import "../template.typ": *
 #show: doc.with(
   title: "AgriAgent: Slide Distribution and Files",
-  subtitle: "Who presents what (7 Dec to Prof. Dhore, 9 or 10 Dec to the examiners), and where to find everything",
+  subtitle: "Who presents what (check Mon 7 Dec 9:30, AR VR Lab; final Tue 8 Dec 10:00), and where to find everything",
   date: "18 November 2026",
 )
 #set heading(numbering: none)
@@ -71,7 +71,8 @@
 ))
 
 = Everyone, before 7 December
+- *Mon 7 Dec, 9:30, AR VR Lab:* Prof. Saurabh Dalvi (co-guide) checks the presentation and the report. Bring *a printed copy of the report*. *Tue 8 Dec, 10:00:* final presentation of project stage 1.
 - Read page 1 of the kit, then say *your* slides' lines aloud three times with the deck open; time yourself.
-- Bring *your own printed, signed black book* (department rule); the team also brings one for Prof. Dhore and one for the department.
+- On 8 Dec bring *your own printed, signed black book* (department rule); the team also brings one for Prof. Dhore and one for the department.
 - In questions, claim only your role as printed in Table B.1 (p. 40). If unsure: "It is in the report, section …".
 - If someone is absent, Chaitanya presents their slides with the same lines.
