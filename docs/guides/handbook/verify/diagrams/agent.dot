@@ -1,0 +1,17 @@
+digraph G { rankdir=TB; nodesep=0.25; ranksep=0.22;
+node [shape=box, style="rounded,filled", fontname="Inter", fontsize=10, fillcolor="#eef3fb", color="#3b5b92"];
+edge [color="#3b5b92", arrowsize=0.6, fontname="Inter", fontsize=8.5];
+in [label="Withheld plants marked for review: a mixed label like \"weed plant\" (label check),\nor route() said ESCALATE (detector confidence < 0.70)", fillcolor="#fdecec", color="#a33a3a"];
+ord [label="review(): sort by box area, largest first; at most 6 plants;\nbudget 12 per photo (escalation_agent.py 126–145)"];
+cut [label="cut_patch(): box + 15% margin (at least 64 px),\nscaled so the long side is 384 px (evidence.py 40)"];
+s1 [label="1. Row rule (cost 0, no model): on the densest band → crop, off → weed;\nfixed confidence 0.6; abstains if no clear rows", fillcolor="#fff8d6", color="#a86a12"];
+s2 [label="2. Clef Flash on Cloudflare (cost 1): a 'choice' question,\nreturns crop/weed with probabilities", fillcolor="#f3effa", color="#6a4c93"];
+s3 [label="3. Qwen 3.8 27B VLM (cost 3): JSON {answer, confidence};\nretries on HTTP 429 (15, 30, 45, 60 s)", fillcolor="#f3effa", color="#6a4c93"];
+p [label="p_weed(): cap each answer by measured accuracy, multiply odds\n(naive Bayes from even odds)  →  P(weed)"];
+d [label="P ≥ 0.85 → weed     P ≤ 0.15 → crop     else → unsure"];
+g [label="Gate (workflow.py 415–439): spray only if verdict = weed AND SAM 2 IoU ≥ 0.85", fillcolor="#e6f4ea", color="#2f7a4a"];
+in -> ord -> cut -> s1;
+s1 -> p [label=" after each answer"]; s2 -> p; s3 -> p;
+s1 -> s2 [label=" undecided and budget left"]; s2 -> s3 [label=" undecided and budget left"];
+p -> d -> g;
+}
