@@ -176,6 +176,7 @@ def main() -> None:
             return
         except Exception as exc:
             st.error(f"Unexpected error loading file: {exc}")
+            st.info("Try saving the photo again as JPG or PNG and upload it once more.")
             return
     elif use_sample:
         image = create_sample_field_image()
@@ -232,6 +233,15 @@ def main() -> None:
                 st.session_state["last_run"] = (run_key, (viz_image, final_state, kpis))
         except Exception as exc:
             st.error(f"Pipeline Execution Failed: {exc}")
+            st.info(
+                "No spray map was made for this photo. The full error is in the terminal log."
+                + (
+                    ""
+                    if mock_mode
+                    else " Real mode needs the model weights (downloaded on the first run) "
+                    "and enough GPU memory; Mock Mode checks the app without the models."
+                )
+            )
             logger.error("Error executing pipeline in app: %s", exc, exc_info=True)
             return
 

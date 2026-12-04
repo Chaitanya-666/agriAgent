@@ -20,6 +20,31 @@ try:
 except ImportError:
     st = None
 
+CROP_OPTIONS = ["Cotton", "Sugar Beet", "Wheat", "Rice"]
+
+# Opt-in demo preset for the live presentation: start in real mode on the sugar beet photos.
+# Without it the app keeps the documented defaults (Mock Mode on, Crop Context = Cotton).
+DEMO_ENV_VAR = "AGRIAGENT_DEMO"
+DEMO_QUERY_PARAM = "demo"
+DEMO_CROP = "Sugar Beet"
+_TRUTHY = {"1", "true", "yes", "on"}
+
+
+def demo_preset_active() -> bool:
+    """True when AGRIAGENT_DEMO=1 is set or the page was opened with ?demo=1.
+
+    It only changes the starting values of two sidebar controls; both can still be changed.
+    """
+    if os.environ.get(DEMO_ENV_VAR, "").strip().lower() in _TRUTHY:
+        return True
+    if st is None:
+        return False
+    try:
+        value = st.query_params.get(DEMO_QUERY_PARAM)
+    except Exception:  # no script run context (plain import, tests with a mocked st)
+        return False
+    return isinstance(value, str) and value.strip().lower() in _TRUTHY
+
 
 def render_header() -> None:
     """Render main application banner and architecture description."""
@@ -42,21 +67,32 @@ def render_sidebar() -> Tuple[bool, str, str, float, int, bool]:
     if st is None:
         return True, "Cotton", default_prompt("Cotton"), 0.3, 10, False
 
+    demo = demo_preset_active()
+
     st.sidebar.header("Execution Controls")
+    if demo:
+        st.sidebar.caption(
+            f"Demo preset on ({DEMO_ENV_VAR}=1 or ?{DEMO_QUERY_PARAM}=1): starts with Mock Mode "
+            f"off and Crop Context = {DEMO_CROP}. Both can still be changed below."
+        )
 
     # Explicit toggle: Mock Mode (Fast Laptop Demo) vs Live Model Inference
     mock_mode = st.sidebar.checkbox(
         "Mock Mode (Fast Laptop Demo)",
-        value=True,
+        value=not demo,
         help="Use deterministic edge reflex models (<40 ms) without requiring GPU weights or API keys.",
     )
 
     if mock_mode:
-        st.sidebar.info("Running in Mock Reflex Mode: Deterministic synthetic inference active.")
+        st.sidebar.info(
+            "Running in Mock Reflex Mode: Deterministic synthetic inference active.",
+            icon=":material/science:",
+        )
     else:
         st.sidebar.warning(
             "Live Model Inference Selected: Requires CUDA GPU (SAM 2 / Grounding DINO) "
-            "or active API keys for hosted providers."
+            "or active API keys for hosted providers.",
+            icon=":material/memory:",
         )
 
     st.sidebar.divider()
@@ -64,8 +100,8 @@ def render_sidebar() -> Tuple[bool, str, str, float, int, bool]:
 
     crop = st.sidebar.selectbox(
         "Crop Context",
-        options=["Cotton", "Sugar Beet", "Wheat", "Rice"],
-        index=0,
+        options=CROP_OPTIONS,
+        index=CROP_OPTIONS.index(DEMO_CROP) if demo else 0,
         help="Target crop used for statutory CIBRC dosage validation and species triage.",
     )
 
@@ -140,10 +176,14 @@ def render_mode_badge(mock_mode: bool) -> None:
     if mock_mode:
         st.warning(
             "MOCK OUTPUT: these boxes, masks and the diagnosis are synthetic test data at fixed "
-            "positions. They do not look at your image and must not be used for spraying."
+            "positions. They do not look at your image and must not be used for spraying.",
+            icon=":material/warning:",
         )
     else:
-        st.success("REAL OUTPUT: Grounding DINO and SAM 2 ran on this image.")
+        st.success(
+            "REAL OUTPUT: Grounding DINO and SAM 2 ran on this image.",
+            icon=":material/check_circle:",
+        )
 
 
 def render_kpi_cards(kpis: Dict[str, Any]) -> None:
