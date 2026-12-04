@@ -21,7 +21,7 @@
   [*Day*], [*What happens*],
   [Fri 4 Dec, evening], [This plan goes to the group. Sumant and Sahil confirm by 22:00 that they have the repo cloned and Python set up (Appendix A of the report). They read their task (§3) and the handbook.],
   [Sat 5 Dec], [Morning: Sumant and Sahil work on their tasks (§3). 16:00 call: each member presents their slides once, timed. Then the first grilling round, 10 min each, on their own area (§5).],
-  [Sun 6 Dec], [By 18:00: Sumant and Sahil open a PR from *their own* GitHub accounts. 18:00–20:00: Chaitanya reviews and merges, regenerates `CONTRIBUTIONS.md`, updates Table B.1 and the slide-22 and slide-14 notes with the real results. 20:00: full run-through with the live demo on the presentation laptop, then the second grilling round. Print one review copy of the report.],
+  [Sun 6 Dec], [By 18:00: Sumant and Sahil open a PR from *their own* GitHub accounts. 18:00–20:00: Chaitanya reviews and merges, regenerates `CONTRIBUTIONS.md`, updates Table B.1 and the slide-14 and slide-27 notes with the real results. 20:00: full run-through with the live demo on the presentation laptop, then the second grilling round. Print one review copy of the report.],
   [Mon 7 Dec, 9:30], [Co-guide check (Prof. Saurabh Dalvi, AR VR Lab) with the printed copy. Apply corrections the same day. Print 6 copies, bind them, get signatures.],
   [Tue 8 Dec, 9:15], [Arrive. Setup checklist from guide 12 (demo strategy). 10:00: present.],
 )
@@ -32,7 +32,7 @@
 
 = Who presents what
 
-The deck stays at 30 slides in the same order. The change from guide 08: *slide 22 (the headline result) moves from Chaitanya to Sahil*, who will have reproduced that result himself and analysed where it fails. Sumant keeps the literature and System 2 slides and gains his ICAR re-check as the evidence behind slide 14.
+The deck stays at 30 slides in the same order, and the split is the one in guide 08. Everyone presents. Chaitanya *opens* (problem), presents the *design* (architecture, gate, rules), the *live walkthrough*, the *headline result* (slide 22) and the *conclusion*, and leads the questions. What is new is the evidence behind the others' slides: Sumant presents his ICAR re-check on slide 14, and Sahil presents his reproduction and error analysis on slide 27, where it motivates the future-scope fixes. On slide 22 Chaitanya adds one line: "Sahil reproduced this result independently from our written instructions."
 
 #table(
   columns: (auto, auto, auto, 1fr),
@@ -44,12 +44,13 @@ The deck stays at 30 slides in the same order. The change from guide 08: *slide 
   [5], [15–16], [Amit], [Datasets; implementation (≈ 1 min)],
   [6], [17], [Chaitanya narrates, Amit drives], [System walkthrough + live demo (≈ 2 min)],
   [7], [18–19], [Amit], [Maths 1/2 and 2/2 (≈ 1.5 min)],
-  [8], [20–22], [Sahil], [Evaluation method; RQ1 baseline; headline result, plus his reproduction and error analysis (≈ 2.5 min)],
-  [9], [23–25], [Amit], [Agent results; limitation F1; testing (≈ 1.5 min)],
-  [10], [26], [Chaitanya], [Conclusion (≈ 0.5 min)],
-  [11], [27–30], [Sahil], [Future scope; references; "Thank you, we are happy to take questions." (≈ 0.5 min)],
+  [8], [20–21], [Sahil], [Evaluation method; RQ1 baseline (≈ 1.5 min)],
+  [9], [22], [Chaitanya], [Headline result on 90 unseen photos; credits Sahil's reproduction (≈ 1 min)],
+  [10], [23–25], [Amit], [Agent results; limitation F1; testing (≈ 1.5 min)],
+  [11], [26], [Chaitanya], [Conclusion (≈ 0.5 min)],
+  [12], [27–30], [Sahil], [His error analysis (10 photos cause most of the crop damage, and why) → the future-scope fixes; references; "Thank you, we are happy to take questions." (≈ 1.5 min)],
 )
-About 18 minutes in total. If the panel asks for less, cut the survey (slides 6–8) to one sentence each, never the results.
+About 19 minutes in total. If the panel asks for less, cut the survey (slides 6–8) to one sentence each, never the results.
 
 *Hand-over lines.* End your part by naming the next person and topic: "…that is the problem. Sumant will take you through what we set out to do and what others have tried." Keep them short. The person who presents a slide also clicks for it; Amit sits at the laptop for slide 17.
 
@@ -90,11 +91,11 @@ Why it matters: the headline (77.9% / 8.8% / 95.0%) is our main claim. A result 
 == Amit and Chaitanya
 
 - *Amit:* no new task. Rehearse slides 15–16, 18–19 and 23–25, and the demo (guide 12). On Sunday, run the demo once on your own 4 GB laptop too, so we have a second machine.
-- *Chaitanya:* review and merge the two PRs; regenerate `CONTRIBUTIONS.md` with `python scripts/contributions.py`; update Table B.1 and the slide 14 and 22 notes with exactly what was done; rebuild the report, deck and kits; run both grilling rounds.
+- *Chaitanya:* review and merge the two PRs; regenerate `CONTRIBUTIONS.md` with `python scripts/contributions.py`; update Table B.1 and the slide 14 and 27 notes with exactly what was done; rebuild the report, deck and kits; run both grilling rounds.
 
 = Questions: who answers what
 
-Whoever is asked answers first. If you get stuck, say "Let me hand that to Chaitanya" (or to the owner below). Each person should pass at most once: a lead who answers everything makes the others look like passengers, and the mentor watches for exactly that.
+Chaitanya leads the questions: he takes any question put to the whole team, and he is the backup on every topic. A question put to a named member is answered by that member first. If you get stuck, say "Let me hand that to Chaitanya" (or to the owner below). Each person should pass at most once: a lead who answers everything makes the others look like passengers, and the mentor watches for exactly that.
 
 #table(
   columns: (1fr, auto, auto),
@@ -105,7 +106,8 @@ Whoever is asked answers first. If you get stuck, say "Let me hand that to Chait
   [Plant rules, safety gate, why 0.70 if scores stop at 0.68], [Chaitanya], [Amit],
   [System 2, ICAR bulletin, doses, banned list, cloud models], [Sumant], [Chaitanya],
   [Datasets, fabricated labels, dev vs held-out split, metrics], [Sahil], [Chaitanya],
-  [Headline numbers, confidence intervals, where it fails], [Sahil], [Chaitanya],
+  [Headline numbers, confidence intervals], [Chaitanya], [Sahil],
+  [Reproduction, where the rules fail (error analysis)], [Sahil], [Chaitanya],
   [Agent results (0/25), odds formula, maths slides], [Amit], [Chaitanya],
   [Testing, 270 tests, test cycles, release, the app], [Amit], [Chaitanya],
   [Future scope, field trial, product readiness], [Sahil], [Chaitanya],
