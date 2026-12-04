@@ -394,7 +394,7 @@ $ O = product_k p_k / (1 - p_k), quad P("weed") = O / (1 + O) $
   [Clef (0.70) + Qwen (0.80) both say weed], [2.33 × 4 = 9.33], [*0.90 → weed*],
   [Row (0.65) + Clef + Qwen all say weed], [1.86 × 2.33 × 4 = 17.3], [0.95 → weed],
   [Row + Clef say weed, Qwen says crop], [1.86 × 2.33 × 0.25 = 1.08], [0.52 → unsure],
-  [Clef weed + Qwen weed at confidence 0.9: $r = 0.8 dot 0.9 + 0.2 dot 0.1 = 0.74$], [2.33 × 2.85 = 6.6], [0.87 → weed],
+  [Clef weed + Qwen weed, both at stated confidence 0.9: Clef $r = 0.7 dot 0.9 + 0.3 dot 0.1 = 0.66$, Qwen $r = 0.8 dot 0.9 + 0.2 dot 0.1 = 0.74$], [1.94 × 2.85 = 5.5], [*0.847 → unsure* (just below 0.85)],
   [Two equal sources disagree], [1], [0.50 → unsure],
 )
 *Why naive Bayes?* Simple, explainable, and each source's influence is capped by its *measured* accuracy, not its self-reported confidence. It assumes independent errors (optimistic), which is why the 0.85 bar is strict.
