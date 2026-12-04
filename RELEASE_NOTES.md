@@ -1,3 +1,22 @@
+# AgriAgent v1.1.0 (presentation build, 4 December 2026)
+
+The build for the final presentation of project stage 1 (8 December 2026). The pipeline, the plant
+rules v3, the safety gate and every measured number are unchanged since v1.0.0; this release adds
+demo safety, the presentation documents, and freezes the code.
+
+## Changes since v1.0.0
+
+- **Demo preset (opt-in):** `AGRIAGENT_DEMO=1`, or `?demo=1` in the URL, starts the app with Mock Mode
+  off and Crop Context = Sugar Beet. Without it the documented defaults are unchanged. 8 new tests (278 in total).
+- **Clearer screens:** icons on the MOCK/REAL banners; after a load or pipeline error the app says what to do next.
+- **Documents:** final report (`docs/report_latex/main.pdf`, 52 pp), 30-slide deck with slides 22 and 29 corrected,
+  complete project handbook (guide 11, agent odds example corrected), demo strategy (guide 12), roles and run of show (guide 13).
+- **Code freeze:** a `code-freeze` check now blocks pull requests that change code, tests or dependencies.
+- The conference paper is kept out of the public repository until it is accepted.
+
+Headline result (unchanged): held-out sugar beet, 90 photos, evaluated once: **77.9% weed recall at 8.8% crop
+pixels sprayed**, 95.0% herbicide saved, against 1.8% / 65.5% for the Grounded SAM label policy.
+
 # AgriAgent v1.0.0
 
 Final release of the AgriAgent final-year project (VJTI, 2026–27): a safety-gated zero-shot vision
