@@ -491,12 +491,17 @@ for (let r = 0; r < refSlides; r++) {
   eyebrow(s, `References (IEEE) · ${r + 1}/${refSlides}`);
   s.addText("References", TT());
   const chunk = order.slice(r * perSlide, (r + 1) * perSlide);
-  const half = Math.ceil(chunk.length / 2);
+  // Split the slide's references into two columns of about equal text length (not equal count),
+  // so a column of long entries cannot run into the footer (slide 29 did before 4 Dec 2026).
+  const lens = chunk.map((k) => REFS[k].length + 40);
+  const total = lens.reduce((a, b) => a + b, 0);
+  let half = 1, acc = lens[0];
+  while (half < chunk.length - 1 && acc + lens[half] / 2 < total / 2) { acc += lens[half]; half++; }
   [chunk.slice(0, half), chunk.slice(half)].forEach((col, ci) => {
     s.addText(col.map((k, i) => ({
       text: `[${order.indexOf(k) + 1}] ${REFS[k]}`,
       options: { breakLine: i < col.length - 1, paraSpaceAfter: 4 },
-    })), { x: M + ci * 6.15, y: 1.35, w: 5.95, h: 5.6, fontSize: 10, color: C.text2, valign: "top", margin: 0, isTextBox: true, objectName: "references" });
+    })), { x: M + ci * 6.15, y: 1.35, w: 5.95, h: 5.55, fontSize: 9.5, color: C.text2, valign: "top", margin: 0, isTextBox: true, objectName: "references" });
   });
   s.addNotes("Full IEEE references, numbered in order of first citation in this deck. The report (LaTeX) uses its own numbering in order of citation in the report.");
 }
