@@ -108,7 +108,11 @@ python scripts/check_providers.py
 python scripts/download_models.py                        # model weights, about 1.7 GB, once
 
 streamlit run app/app.py                                 # dashboard (Mock Mode on by default)
+AGRIAGENT_DEMO=1 streamlit run app/app.py                # demo preset: real mode, Crop Context = Sugar Beet
 ```
+
+The demo preset is opt-in (also `http://localhost:8501/?demo=1`). It only changes where the two
+controls start; without it the defaults above stay unchanged.
 
 `requirements-lock.txt` pins every package to the version the tests and the held-out run used
 (snapshot of 30 October 2026; with `uv pip` add `--index-strategy unsafe-best-match`). `pyproject.toml` and `requirements.txt` give only ranges, so a plain
