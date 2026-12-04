@@ -1,0 +1,120 @@
+% AgriAgent: reference materials for the co-guide (Prof. Saurabh Dalvi), Dec 2026.
+% Uses the SAME bibliography files as the report, and \nocite's every entry in the report's citation
+% order first, so each [n] here is the same [n] as in the black book.
+% Build: cd docs/report_latex && tectonic reference_materials.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+\fi
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{microtype,booktabs,tabularx,array,enumitem}
+\usepackage[table]{xcolor}
+\definecolor{accent}{HTML}{2F6B3A}
+\definecolor{muted}{HTML}{5B6470}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{cite}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{accent}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.1em}{0.4em}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0.45em}
+\makeatletter
+\def\bstctlcite{\@ifnextchar[{\@bstctlcite}{\@bstctlcite[@auxout]}}
+\def\@bstctlcite[#1]#2{\@bsphack
+  \@for\@citeb:=#2\do{\edef\@citeb{\expandafter\@firstofone\@citeb}%
+    \if@filesw\immediate\write\csname #1\endcsname{\string\citation{\@citeb}}\fi}\@esphack}
+\makeatother
+\renewcommand{\refname}{Full reference list (IEEE format, same numbers as the report)}
+
+\begin{document}
+\bstctlcite{IEEEexample:BSTcontrol}
+% Report citation order (from the compiled report), so the numbers match the black book.
+\nocite{chong2025zeroshot,gerhards2022sswm,partel2019sprayer,slaughter2008review,milioto2018realtime,%
+lottes2018fcn,hasan2021survey,weyler2023domain,liu2024groundingdino,ravi2025sam2,ren2024groundedsam,%
+stevens2024bioclip,kirillov2023sam,singh2025fewshot,lottes2020stem,chebrolu2017sugarbeet,%
+weyler2024phenobench,bah2018unsupervised,louargant2018rowcrops,woebbecke1995color,wang2019review,%
+dyrmann2016species,olsen2019deepweeds,jiang2020gcn,rahman2023cotton,dang2023yoloweeds,%
+belissent2024transfer,nasir2026vlmweed,kuska2024llm,li2025llmagri,wang2024agents,choudhury2016icar,%
+hamuda2016survey,tian2020cv,kamilaris2018dl,lu2020datasets,dossantos2017soybean,long2017fcn,%
+badrinarayanan2017segnet,chen2018deeplab,romera2018erfnet,ren2017fasterrcnn,zhang2024vlmsurvey,%
+yin2025foundation,rfc7946,doc_cloudflare,data_sugarbeets,data_cottonweeddet3,doc_transformers,%
+doc_groq,doc_streamlit}
+
+\begin{center}
+{\LARGE\bfseries\color{accent} AgriAgent: Reference Materials}\\[4pt]
+{\large AgriAgent: A Safety-Gated Zero-Shot Vision Pipeline for Crop--Weed Spot Spraying}\\[6pt]
+{\small\color{muted} Chaitanya Shinde (231070066) \textperiodcentered{} Amit Ingle (231070020)
+\textperiodcentered{} Sumant Vetal (241070906) \textperiodcentered{} Sahil Chavan (241070909)\\
+Guide: Prof.\ V.\ D.\ Dhore \textperiodcentered{} Co-guide: Prof.\ Saurabh Dalvi
+\textperiodcentered{} Dept.\ of Computer Engineering and IT, VJTI \textperiodcentered{} December 2026}
+\end{center}
+\vspace{2pt}{\color{accent}\hrule height 1.2pt}\vspace{6pt}
+
+This sheet lists every source the project uses: the base paper, the papers of the literature
+survey grouped by theme, the background works, the datasets, and the software. The numbers
+[$n$] are the same as in the project report, and every journal and conference entry carries its DOI.
+
+\section{Base paper}
+\begin{tabularx}{\textwidth}{@{}L{3.6cm}Y@{}}
+\toprule
+\textbf{Role} & \textbf{Reference}\\
+\midrule
+Pipeline we implement & Grounded SAM \cite{ren2024groundedsam}: the open-set detector Grounding DINO
+\cite{liu2024groundingdino} followed by the Segment Anything segmenter; we use SAM~2 \cite{ravi2025sam2}
+(ICLR 2025) in place of SAM \cite{kirillov2023sam}.\\
+Peer-reviewed reference point & Chong et al., ``Weeds are Weird'' \cite{chong2025zeroshot}, IEEE/RSJ
+IROS 2025: the same task (zero-shot crop--weed segmentation); it names the weakness of the Grounded SAM
+pipeline that our project measures and reduces.\\
+\bottomrule
+\end{tabularx}
+
+\section{Literature survey by theme}
+\begin{tabularx}{\textwidth}{@{}L{4.4cm}L{3.4cm}Y@{}}
+\toprule
+\textbf{Theme} & \textbf{References} & \textbf{What we take from them}\\
+\midrule
+Zero-shot segmentation and foundation models & \cite{chong2025zeroshot,ren2024groundedsam,liu2024groundingdino,kirillov2023sam,ravi2025sam2,stevens2024bioclip,singh2025fewshot} &
+The pipeline (detector + segmenter), its known weakness on crop vs weed, and the zero-shot results we compare with.\\
+Supervised crop--weed segmentation and datasets & \cite{milioto2018realtime,lottes2018fcn,lottes2020stem,weyler2023domain,chebrolu2017sugarbeet,weyler2024phenobench} &
+The accurate but label-hungry baseline, and why trained networks fail on new fields.\\
+The planting row instead of labels & \cite{bah2018unsupervised,louargant2018rowcrops} &
+Crop rows separate crop from weed without labels: the idea behind our plant rules.\\
+Spot spraying, weed management, vegetation indices & \cite{slaughter2008review,gerhards2022sswm,partel2019sprayer,woebbecke1995color,wang2019review} &
+Why spot spraying matters, what a sprayer needs, and the excess-green index used in our rules.\\
+Weed classification and detection & \cite{dyrmann2016species,olsen2019deepweeds,jiang2020gcn,rahman2023cotton,dang2023yoloweeds,belissent2024transfer} &
+Supervised accuracy figures; CottonWeedDet3, the source of our cotton photos.\\
+Vision-language models, LLMs and agents & \cite{nasir2026vlmweed,kuska2024llm,li2025llmagri,wang2024agents} &
+VLMs are unreliable at naming weeds; advice must be grounded in an approved source: our bounded escalation agent.\\
+\bottomrule
+\end{tabularx}
+
+\section{Background works}
+Surveys and standard methods the report builds on: plant extraction and vision in agriculture
+\cite{hamuda2016survey,tian2020cv,kamilaris2018dl,hasan2021survey}, agricultural datasets
+\cite{lu2020datasets}, drone weed classification \cite{dossantos2017soybean}, segmentation and detection
+networks \cite{long2017fcn,badrinarayanan2017segnet,chen2018deeplab,romera2018erfnet,ren2017fasterrcnn},
+and surveys of vision-language and agricultural foundation models \cite{zhang2024vlmsurvey,yin2025foundation}.
+
+\section{Datasets, knowledge source and software}
+\begin{tabularx}{\textwidth}{@{}L{3.7cm}YL{3.2cm}@{}}
+\toprule
+\textbf{Resource} & \textbf{Link} & \textbf{Use in AgriAgent}\\
+\midrule
+sugarbeetsAndweeds \cite{data_sugarbeets} & \url{https://www.kaggle.com/datasets/wangyongkun/sugarbeetsandweeds} & 30 development + 90 held-out photos\\
+CottonWeedDet3 \cite{data_cottonweeddet3,rahman2023cotton} & \url{https://www.kaggle.com/datasets/yuzhenlu/cottonweeddet3} & 8 development photos\\
+ICAR--DWR herbicide bulletin No.~22 \cite{choudhury2016icar} & \url{https://dwr.icar.gov.in} & Only source of herbicide advice\\
+Grounding DINO-tiny, SAM~2-tiny & \url{https://huggingface.co/IDEA-Research/grounding-dino-tiny}, \url{https://huggingface.co/facebook/sam2-hiera-tiny} (via Transformers \cite{doc_transformers}) & Detection and segmentation\\
+Qwen~3.8 / Clef Flash & Cloudflare Workers AI \cite{doc_cloudflare}; Groq \cite{doc_groq} & Escalation agent, weed naming\\
+Streamlit, GeoJSON & \cite{doc_streamlit}; RFC~7946 \cite{rfc7946} & Application, spray-map export\\
+Project code & \url{https://github.com/Chaitanya-666/agriAgent} (release v1.0.0) & Source, tests, results files\\
+\bottomrule
+\end{tabularx}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references_manual,references_crossref}
+\end{document}
