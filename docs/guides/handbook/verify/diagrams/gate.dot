@@ -1,0 +1,24 @@
+digraph G { rankdir=TB; nodesep=0.22; ranksep=0.2;
+node [shape=box, style="rounded,filled", fontname="Inter", fontsize=10, fillcolor="#eef3fb", color="#3b5b92"];
+edge [color="#3b5b92", arrowsize=0.6, fontname="Inter", fontsize=8.5];
+subgraph cluster_a { label="A. Each detector mask (workflow.py lines 339–413)"; fontname="Inter"; fontsize=10; color="#bbbbbb"; style="rounded";
+ l [label="1. Label: no crop word (list, line 309), label_policy() = \"weed\",\nand a weed keyword (line 324)?"];
+ h [label="2. Mask covers at most half the photo?\n(MAX_PLANT_FRACTION = 0.5, line 370)"];
+ q [label="3. route(): SAM 2 predicted IoU ≥ 0.85?\n(deterministic_router.py)"];
+ c [label="4. route(): detector confidence ≥ 0.70?\n(floor fixed at line 188: max(0.70, slider))"];
+ ok1 [label="APPROVED zone", fillcolor="#e6f4ea", color="#2f7a4a"];
+ l -> h [label=" yes"]; h -> q [label=" yes"]; q -> c [label=" yes"]; c -> ok1 [label=" yes"];
+}
+w [label="WITHHELD with a reason\n(ambiguous / low confidence → may go to the agent)", fillcolor="#fdecec", color="#a33a3a"];
+l -> w [label=" no", style=dashed, color="#a33a3a"]; h -> w [style=dashed, color="#a33a3a"]; q -> w [style=dashed, color="#a33a3a"]; c -> w [style=dashed, color="#a33a3a"];
+ag [label="B. Agent review of withheld plants (optional, lines 415–439):\napproved only if verdict = weed (P ≥ 0.85) AND IoU ≥ 0.85", fillcolor="#f3effa", color="#6a4c93"];
+w -> ag [style=dotted];
+pr [label="C. Plant rules (lines 448–481): weed patches\nMINUS crop patches MINUS crop-labelled pixels (lines 457–458)", fillcolor="#fff8d6", color="#a86a12"];
+u [label="D. Union of A + B + C = spray map S0", fillcolor="#f2f2f2", color="#777"];
+ok1 -> u; ag -> u [style=dotted]; pr -> u;
+cap [label="E. Infestation |S0| / |photo| > 85%?  (line 497)"];
+u -> cap;
+sup [label="SUPPRESS the whole map\n(spot spraying is the wrong tool)", fillcolor="#fdecec", color="#a33a3a"];
+fin [label="F. Final spray map S → nozzle footprint = S grown by the buffer\n(10 px square, iou_dice.spray_footprint) → herbicide saved", fillcolor="#e6f4ea", color="#2f7a4a"];
+cap -> sup [label=" yes"]; cap -> fin [label=" no"];
+}

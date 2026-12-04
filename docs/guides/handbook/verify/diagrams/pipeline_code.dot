@@ -1,0 +1,14 @@
+digraph P { rankdir=TB; nodesep=0.2; ranksep=0.22;
+node [shape=box, style="rounded,filled", fontname="DejaVu Sans Mono", fontsize=9.5, fillcolor="#eef3fb", color="#3b5b92"];
+edge [color="#3b5b92", arrowsize=0.6, fontname="Inter", fontsize=8.5];
+app [label="app/app.py → run_pipeline_on_image()\nupload, crop, settings; cache by photo + settings", fillcolor="#f2f2f2", color="#777"];
+init [label="workflow.py: create_initial_state()  +  VisionWorkflowRunner.run()"];
+det [label="detect_node()  →  grounding_dino.py: GroundingDINOEngine.detect() → _infer()\nprompt default_prompt(crop) = \"weed . <crop> plant .\""];
+seg [label="segment_node()  →  sam2_wrapper.py: segment_boxes()"];
+ref [label="refine_node() (at most 2 rounds, if predicted IoU < 0.85)\nrefinement.py: get_refinement_point() → SAM2Segmenter.refine_with_point()"];
+spray [label="spray_map_node()\n  label_policy() + DeterministicRouter.route()  (deterministic_router.py)\n  plant_candidates.py: classify_plants()  → weed patches minus crop pixels\n  85% ceiling → spray_mask", fillcolor="#fff8d6", color="#a86a12"];
+tri [label="triage_node()  →  optional _escalate(): escalation_agent.py"];
+s2 [label="system2_node()  (only if system2_needed)\nagronomy/: reasoner → knowledge_store.py → prescription.py"];
+out [label="app: KPI cards, spray map, verdict view, farmer_summary.py, GeoJSON", fillcolor="#f2f2f2", color="#777"];
+app -> init -> det -> seg -> ref -> spray -> tri -> s2 -> out; seg -> spray [style=dashed, label=" no refine needed"]; tri -> out [style=dashed, label=" no System 2"];
+}

@@ -1,0 +1,13 @@
+digraph S { rankdir=TB; nodesep=0.25; ranksep=0.28;
+node [shape=box, style="rounded,filled", fontname="Inter", fontsize=11, fillcolor="#eef3fb", color="#3b5b92", penwidth=1.2];
+edge [color="#3b5b92", arrowsize=0.7, fontname="Inter", fontsize=9];
+img [label="Photo", fillcolor="#f2f2f2", color="#777"]; box [label="Box from Grounding DINO\n(+ optional corrective point)", fillcolor="#f2f2f2", color="#777"];
+enc [label="Image encoder: Hiera-tiny (hierarchical ViT, MAE-pretrained)\nrun ONCE per photo → image embedding"];
+mem [label="Memory attention + memory bank\n(for video; empty for a single photo)", fillcolor="#f4f4f4", color="#aaa", fontcolor="#777"];
+pe [label="Prompt encoder\nbox corners / points → positional embeddings"];
+md [label="Mask decoder (light two-way transformer)\nprompt tokens ↔ image embedding, then upsample", fillcolor="#e9f5ee", color="#2f7a4a"];
+m [label="Mask (pixel exact)", fillcolor="#fff6e0", color="#a86a12"]; iou [label="Predicted IoU (its OWN guess of mask quality)\nX2-170-0: 0.99", fillcolor="#fff6e0", color="#a86a12"];
+nocls [label="NO class: SAM 2 never says weed or crop", fillcolor="#fdecec", color="#a33a3a"];
+img -> enc -> mem -> md; box -> pe -> md; md -> m; md -> iou; md -> nocls [style=dashed];
+{rank=same; img; box}
+}

@@ -1,0 +1,16 @@
+digraph G { rankdir=TB; nodesep=0.25; ranksep=0.28; bgcolor="white";
+node [shape=box, style="rounded,filled", fontname="Inter", fontsize=11, fillcolor="#eef3fb", color="#3b5b92", penwidth=1.2];
+edge [color="#3b5b92", arrowsize=0.7, fontname="Inter", fontsize=9];
+img [label="Photo (the processor resizes it: short side 800 px)", fillcolor="#f2f2f2", color="#777"];
+txt [label="Prompt  \"weed . sugar beet plant .\"", fillcolor="#f2f2f2", color="#777"];
+swin [label="Image backbone: Swin-T\n(multi-scale image features)"];
+bert [label="Text backbone: BERT-base\n(one feature per token, max 256)"];
+fe [label="Feature enhancer (6 layers)\nimage self-attention · text self-attention\nimage→text and text→image cross-attention", fillcolor="#e9f5ee", color="#2f7a4a"];
+qs [label="Language-guided query selection\nkeep the 900 image positions most similar to the text", fillcolor="#e9f5ee", color="#2f7a4a"];
+dec [label="Cross-modality decoder (6 layers)\neach query attends to image AND text, refines its box", fillcolor="#e9f5ee", color="#2f7a4a"];
+out [label="900 boxes, each with a similarity to every prompt token", fillcolor="#fff6e0", color="#a86a12"];
+pp [label="Post-processing (our thresholds)\nscore = max over tokens of sigmoid(similarity)\nkeep box if score ≥ 0.35 (box threshold)\nlabel = every token with sigmoid ≥ 0.25 (text threshold)", fillcolor="#fdecec", color="#a33a3a"];
+res [label="X2-170-0: ONE box, whole photo, \"sugar beet plant\" 0.58", fillcolor="#f2f2f2", color="#777"];
+img -> swin; txt -> bert; swin -> fe; bert -> fe; fe -> qs; qs -> dec; fe -> dec [style=dashed, label=" text features"]; dec -> out -> pp -> res;
+{rank=same; img; txt} {rank=same; swin; bert}
+}
