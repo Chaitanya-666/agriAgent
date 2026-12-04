@@ -51,7 +51,7 @@ All numbers and the commands that produced them are in [docs/results/](docs/resu
 | [docs/AgriAgent_Schedule.typ](docs/AgriAgent_Schedule.typ) | Week-by-week schedule to the submission on 10 November |
 | [docs/AgriAgent_Week1_Dossier.typ](docs/AgriAgent_Week1_Dossier.typ), [Week 2](docs/AgriAgent_Week2_Dossier.typ) | History of Weeks 1 and 2 |
 | [docs/testing/](docs/testing/) | Test runbooks |
-| [docs/guides/](docs/guides/) | Study guides: 0 Start Here, 1 Concepts, 2 Codebase Walkthrough (known issues K1–K12), 3 Viva Defence, 4 Demo Playbook; Nov–Dec 2026: 07 Presentation Kit, 08 Slide Distribution, 10 Master Guide, 11 Complete Project Handbook |
+| [docs/guides/](docs/guides/) | Study guides: 0 Start Here, 1 Concepts, 2 Codebase Walkthrough (known issues K1–K12), 3 Viva Defence, 4 Demo Playbook; Nov–Dec 2026: 07 Presentation Kit, 08 Slide Distribution, 10 Master Guide, 11 Complete Project Handbook, 12 Demo Strategy (live demo inside slide 17: 2-minute plan, setup checklists, fallback ladder, traps, examiner questions) |
 
 All documents are written in [Typst](https://typst.app). Rebuild a PDF with `typst compile docs/<file>.typ` (guides: `typst compile --root docs docs/guides/<file>.typ`).
 
