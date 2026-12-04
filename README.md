@@ -2,6 +2,8 @@
 
 AgriAgent looks at a photo of a crop field, finds the plants, and produces a map of only the weed areas, so a sprayer could treat weeds without spraying the crop. It is a Final Year Project and a **research prototype**: it asks how well zero-shot foundation models tell weeds from crop plants, and whether a safety gate plus a reasoning model keeps the crop off the spray map. It does not control real spraying equipment.
 
+**Code freeze (since release v1.1.0, 4 Dec 2026):** the system is finished. Pull requests may change documents and results only; the `code-freeze` check blocks changes to `src/`, `app/`, `config/`, `scripts/`, `tests/` and the dependencies unless the label `code-change-approved` is set.
+
 **Final presentation (8 Dec 2026):** [docs/guides/11_Complete_Project_Handbook.pdf](docs/guides/11_Complete_Project_Handbook.pdf) is the complete project documentation for the four authors (story, every component, maths with numbers, results, literature, one chapter per presenter, demo runbook, question bank, checklists); project status: [docs/AgriAgent_Diagnostic_20261204.pdf](docs/AgriAgent_Diagnostic_20261204.pdf).
 
 **Start here (Nov 2026):** [docs/guides/10_MASTER_GUIDE_Learn_AgriAgent.pdf](docs/guides/10_MASTER_GUIDE_Learn_AgriAgent.pdf) (learn the whole project from zero), [docs/guides/07_Presentation_Kit_Team.pdf](docs/guides/07_Presentation_Kit_Team.pdf) (what to say on every slide), [docs/guides/08_Slide_Distribution.pdf](docs/guides/08_Slide_Distribution.pdf) (who presents what). Report: [docs/report_latex/main.pdf](docs/report_latex/main.pdf); slides: [docs/slides/AgriAgent_FYP_Presentation.pptx](docs/slides/AgriAgent_FYP_Presentation.pptx).

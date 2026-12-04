@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agriagent"
-version = "1.0.0"
+version = "1.1.0"
 description = "AgriAgent: Dual-Brain Multi-Agent Precision Agriculture Platform (VJTI FYP)"
 readme = "README.md"
 requires-python = ">=3.11"

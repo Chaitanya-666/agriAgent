@@ -1,0 +1,39 @@
+name: Code freeze
+
+# The system is frozen for the final presentation (8 Dec 2026): from release v1.1.0 on, a pull
+# request to main may change documents and results, but not the code, its tests or its
+# dependencies. A deliberate exception needs the label "code-change-approved".
+
+on:
+  pull_request:
+    branches: [ main ]
+    types: [ opened, synchronize, reopened, labeled, unlabeled ]
+
+jobs:
+  code-freeze:
+    name: code-freeze
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: No code changes during the freeze
+        env:
+          APPROVED: ${{ contains(github.event.pull_request.labels.*.name, 'code-change-approved') }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          frozen='^(src/|app/|config/|scripts/|tests/|service/|pyproject\.toml$|requirements.*\.txt$|uv\.lock$|\.github/workflows/ci\.yml$)'
+          changed=$(git diff --name-only "$BASE"...HEAD)
+          hits=$(printf '%s\n' "$changed" | grep -E "$frozen" || true)
+          if [ -z "$hits" ]; then
+            echo "No frozen paths changed."
+            exit 0
+          fi
+          echo "Frozen paths changed in this pull request:"
+          printf '  %s\n' $hits
+          if [ "$APPROVED" = "true" ]; then
+            echo "Label code-change-approved is set: allowed as a deliberate exception."
+            exit 0
+          fi
+          echo "The code is frozen for the final presentation. Change documents only, or add the label code-change-approved."
+          exit 1

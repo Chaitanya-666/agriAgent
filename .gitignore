@@ -56,3 +56,7 @@ uv.lock
 
 # Reference reports from seniors / department (not ours; never commit)
 EXTERNALTEMPLATE/
+
+# Conference paper (AICCoNS 2027): kept out of the public repo until it is accepted,
+# so the similarity check does not match our own public copy. Private copy: the team depot.
+docs/paper/
