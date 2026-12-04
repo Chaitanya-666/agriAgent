@@ -1,0 +1,16 @@
+digraph G { rankdir=TB; nodesep=0.25; ranksep=0.2;
+node [shape=box, style="rounded,filled", fontname="Inter", fontsize=10, fillcolor="#eef3fb", color="#3b5b92"];
+edge [color="#3b5b92", arrowsize=0.6, fontname="Inter", fontsize=8.5];
+sm [label="Spray map is already final (System 1, local)", fillcolor="#e6f4ea", color="#2f7a4a"];
+tr [label="triage_node (workflow.py 587): any box escalated (score < 0.70)\nor \"Force System 2\" ticked?"];
+vlm [label="VLMCritic.diagnose(): Qwen 3.8 27B on Cloudflare (cloud)\n→ JSON {crop, weed_or_disease, crop_stage, severity}", fillcolor="#f3effa", color="#6a4c93"];
+b1 [label="1. Banned name in the weed text? → REFUSE", fillcolor="#fdecec", color="#a33a3a"];
+q [label="2. Query: \"<weed> control in <DECLARED crop> at <stage> ...\"\nhash embedding, cosine distance ≤ 0.25 (keyword boost ×0.25)"];
+f [label="3. Keep only rows for the declared crop (or the banned table)"];
+nk [label="No row → \"NO STATUTORY EVIDENCE FOUND —\nZERO CHEMICALS PRESCRIBED\"", fillcolor="#fff8d6", color="#a86a12"];
+b2 [label="7. Banned chemical in the top row? → REFUSE", fillcolor="#fdecec", color="#a33a3a"];
+cl [label="8. Dose above the bulletin's ceiling? → clamp to the ceiling + warning"];
+out [label="Prescription: chemical, g a.i./ha, water, waiting period,\nbulletin page, disclaimer (advice only)", fillcolor="#e6f4ea", color="#2f7a4a"];
+fs [label="Farmer summary: facts → template; a model may reword (EN/HI/MR);\nfixed safety sentences appended; invented dose → template", fillcolor="#f2f2f2", color="#777"];
+sm -> tr -> vlm -> b1 -> q -> f; f -> nk [label=" none"]; f -> b2 [label=" rows"]; b2 -> cl -> out -> fs; nk -> fs;
+}
