@@ -48,9 +48,10 @@ The deck stays at 30 slides in the same order, and the split is the one in guide
   [9], [22], [Chaitanya], [Headline result on 90 unseen photos; credits Sahil's reproduction (≈ 1 min)],
   [10], [23–25], [Amit], [Agent results; limitation F1; testing (≈ 1.5 min)],
   [11], [26], [Chaitanya], [Conclusion (≈ 0.5 min)],
-  [12], [27–30], [Sahil], [His error analysis (10 photos cause most of the crop damage, and why) → the future-scope fixes; references; "Thank you, we are happy to take questions." (≈ 1.5 min)],
+  [12], [27–30], [Sahil], [His error analysis (10 photos cause most of the crop damage, and why) → the future-scope fixes; references only mentioned. Hand-over: "Our work is also written up as a research paper. Chaitanya will present it." (≈ 1.5 min)],
+  [13], [Paper PDF], [Chaitanya, Sumant, Amit, Sahil], [The AICCoNS 2027 paper, which Prof. Dhore asked us to present: shown as the PDF itself, scripts and page map in guide 14 (WhatsApp file 10). Chaitanya ends: "Thank you. We're happy to take questions on the project or the paper." (≈ 5 min; 2-min solo version if time is short)],
 )
-About 19 minutes in total. If the panel asks for less, cut the survey (slides 6–8) to one sentence each, never the results.
+About 24 minutes in total with the paper. If the panel asks for less, cut the survey (slides 6–8) to one sentence each and give the paper's 2-minute version, never the results.
 
 *Hand-over lines.* End your part by naming the next person and topic: "…that is the problem. Sumant will take you through what we set out to do and what others have tried." Keep them short. The person who presents a slide also clicks for it; Amit sits at the laptop for slide 17.
 
@@ -111,7 +112,7 @@ Chaitanya leads the questions: he takes any question put to the whole team, and 
   [Agent results (0/25), odds formula, maths slides], [Amit], [Chaitanya],
   [Testing, 270 tests, test cycles, release, the app], [Amit], [Chaitanya],
   [Future scope, field trial, product readiness], [Sahil], [Chaitanya],
-  [The conference paper (AICCoNS 2027)], [Chaitanya], [Prof. Dhore leads],
+  [The conference paper (AICCoNS 2027): status, novelty, constants, validity (guide 14 §5)], [Chaitanya], [the author of that section],
   ["What did *you* do?"], [Each for themselves], [Nobody else],
 )
 
