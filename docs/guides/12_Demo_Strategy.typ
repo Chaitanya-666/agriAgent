@@ -34,6 +34,10 @@ p. 25). (2) That it works on *any crop or any photo*: our claims are for young s
 odd, say so calmly; the honest explanation is worth more than a perfect screen.
 ]
 
+#warn(title: "Superseded for the 10 Dec presentation (note added 7 Dec)")[
+  After the 7 Dec review the deck has *20 slides* and a new speaker split. Slide numbers and the split in this guide refer to the old 30-slide deck. For the talk, use *guide 15* (`docs/guides/15_Final_Presentation_10Dec.pdf`). The panel said no demo video is needed and a live demo is unlikely; keep this only as a fallback if they ask to see the app.
+]
+
 = 1. Who does what
 #table(
   columns: (18%, 82%),
