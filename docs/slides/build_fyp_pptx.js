@@ -131,7 +131,7 @@ s.addText([
   { text: "Prof. V. D. Dhore", options: { fontSize: 22, bold: true, color: C.background1 } },
 ], { x: 7.4, y: 4.5, w: 5.3, h: 1.0, margin: 0, isTextBox: true });
 s.addText("Veermata Jijabai Technological Institute, Matunga, Mumbai 400019", { x: 7.4, y: 5.6, w: 5.3, h: 0.6, fontSize: 14, color: "BFD0C2", margin: 0, isTextBox: true });
-notes(s, "Chaitanya", "Good morning. We are Chaitanya, Amit, Sumant and Sahil, guided by Prof. Dhore. One line: AgriAgent looks at a field photo, marks the plants that are likely weeds and protects the crop, using pretrained models only. It is a helper eye: it never sprays, the farmer decides. Each of us will present the part we worked on.");
+notes(s, "Chaitanya", "Good morning. We are Chaitanya, Amit, Sumant and Sahil, guided by Prof. Dhore. One line: AgriAgent looks at a field photo, marks the plants that are likely weeds and protects the crop, using pretrained models only. It is a helper eye: it never sprays, the farmer decides. Each of us presents one part.");
 
 // ════════════════════════════════════════ 2 Motivation and problem
 pres.addSection({ title: "Introduction" });
@@ -151,7 +151,7 @@ text(s, [
   { text: "Our stance: a helper eye, never the decision maker", options: { bold: true, color: C.accent2, breakLine: true } },
   { text: "Spraying a crop plant costs more than missing a weed, so anything uncertain is left unmarked. AgriAgent marks and explains; the farmer looks, decides and treats." },
 ], 4.97, 4.55, 7.55, 1.9, { fontSize: 17 });
-notes(s, "Chaitanya", "Why this matters: weeds cost Indian agriculture about 92,000 crore a year (Gharde et al., ICAR-DWR, Crop Protection 2018), and a farmer spends 3,700 to 7,900 rupees per acre on weed treatment. Herbicide goes on the whole field although weeds grow in patches. The hard part is not the nozzle but telling a weed from the crop. Say clearly: our system does not spray. It marks and explains; the farmer decides. That is also why uncertain plants are never marked: wrongly spraying the crop is costlier than missing a weed.");
+notes(s, "Sumant", "Why this matters: weeds cost Indian agriculture about 92,000 crore a year (Gharde et al., ICAR-DWR, Crop Protection 2018), and a farmer spends 3,700 to 7,900 rupees per acre on weed treatment. Herbicide goes on the whole field although weeds grow in patches. The hard part is not the nozzle but telling a weed from the crop. Say clearly: our system does not spray. It marks and explains; the farmer decides. That is also why uncertain plants are never marked: wrongly spraying the crop is costlier than missing a weed.");
 
 // ════════════════════════════════════════ 3 Financial cost
 s = slide("CONTENT_ALT", "Introduction");
@@ -164,7 +164,7 @@ table(s, [
   ["Hand weeding (labour at ₹450 per day)", "₹8,100–24,300 per acre", "same, Table 2"],
   ["Spot spraying in practice (large machines)", "59% herbicide saved on 1M+ acres", "John Deere See & Spray, 2024 " + cite("deere2024seespray")],
 ], { x: M, y: 1.8, w: 7.55, colW: [3.05, 2.2, 2.3], fontSize: 13, rowH: 0.62 });
-boxCard(s, 8.4, 1.8, 4.33, 3.15, "Running AgriAgent", "Camera: the farmer's phone (₹0 extra) or a Raspberry Pi Camera 3 (≈ ₹3,000, Indian retail)\nCompute: a laptop GPU, 0.6 s per photo; a CPU-only laptop works at 11–18 s\nSystem 2 cloud: free tier, ₹0", C.accent3, 14, C.background1);
+boxCard(s, 8.4, 1.8, 4.33, 3.15, "Running AgriAgent", "Camera: the farmer's phone (₹0 extra) or a Raspberry Pi Camera 3 (≈ ₹3,000, Indian retail)\nCompute: a laptop GPU, 0.6 s per photo; CPU only: 6–14 s (measured)\nSystem 2 cloud: free tier, ₹0", C.accent3, 14, C.background1);
 card(s, M, 5.1, CW, 1.4, C.background1, C.accent2);
 text(s, [
   { text: "Example: ", options: { bold: true, color: C.accent2 } },
@@ -222,7 +222,7 @@ table(s, [
   ["Partel et al. 2019, Comput. Electron. Agric. " + cite("partel2019sprayer"), "Low-cost smart sprayer", "Nozzles are cheap; the decision is hard"],
   ["Nasir et al. 2026, Front. Plant Sci. " + cite("nasir2026vlmweed"), "Six commercial VLMs on weeds", "Accuracy 0.15–0.75: advise, not decide"],
 ], { colW: [4.1, 3.85, CW - 7.95], fontSize: 12.5, rowH: 0.41 });
-notes(s, "Sumant", "Three groups. Supervised networks (Milioto, Weyler) work but need labelled photos of the same field and degrade on new fields. Zero-shot foundation models (Grounding DINO, SAM 2, Grounded SAM) need no labels, but the closest work, Chong et al. IROS 2025, reaches only 12.1% weed IoU against 62.7% supervised. Classical tools (excess green, planting rows) need no labels at all. And VLMs, tested by Nasir 2026, are too unreliable to decide alone. The full 25-paper survey is in Chapter 2 of the report.");
+notes(s, "Sahil", "Three groups. Supervised networks (Milioto, Weyler) work but need labelled photos of the same field and degrade on new fields. Zero-shot foundation models (Grounding DINO, SAM 2, Grounded SAM) need no labels, but the closest work, Chong et al. IROS 2025, reaches only 12.1% weed IoU against 62.7% supervised. Classical tools (excess green, planting rows) need no labels at all. And VLMs, tested by Nasir 2026, are too unreliable to decide alone. The full 25-paper survey is in Chapter 2 of the report.");
 
 // ════════════════════════════════════════ 6 Gaps + base paper
 pres.addSection({ title: "Literature gaps" });
@@ -240,7 +240,7 @@ s.addText("Four gaps, and the base pipeline we build on", TT());
 });
 boxCard(s, 7.2, 1.85, 5.53, 1.85, "Base pipeline: Grounded SAM " + cite("ren2024groundedsam"), "Grounding DINO-tiny → SAM 2-tiny, prompt “weed . sugar beet plant .”, no training.", C.accent1, 15);
 boxCard(s, 7.2, 3.9, 5.53, 2.15, "Closest work: Chong et al. 2025 " + cite("chong2025zeroshot"), "Zero-shot crop–weed with SAM + BioCLIP; says text prompts are ill-defined for weeds. We measure that claim on the field metrics and add the safety layer.", C.accent3, 15);
-notes(s, "Sumant", "Four gaps. G2 and G3 are the research gap: nobody measured Grounded SAM on the numbers a farmer cares about. G4 is our design gap: nothing sits between the model and the farmer that can be tested rule by rule. Base paper: Grounded SAM (Ren et al. 2024), with SAM 2 in place of SAM. Closest peer-reviewed work: Chong et al., IROS 2025. We do not claim to beat their IoU; different metric and data.");
+notes(s, "Sahil", "Four gaps. G2 and G3 are the research gap: nobody measured Grounded SAM on the numbers a farmer cares about. G4 is our design gap: nothing sits between the model and the farmer that can be tested rule by rule. Base paper: Grounded SAM (Ren et al. 2024), with SAM 2 in place of SAM. Closest peer-reviewed work: Chong et al., IROS 2025. We do not claim to beat their IoU; different metric and data.");
 
 // ════════════════════════════════════════ 7 Innovation
 pres.addSection({ title: "Proposed system" });
@@ -329,7 +329,7 @@ arrow(s, 6.6, R3 + 0.37, 7.0, R3 + 0.37);
 s.addShape(pres.shapes.OVAL, { x: 9.9, y: R3 + 0.2, w: 0.35, h: 0.35, fill: { color: "FFFFFF" }, line: { color: "1C2620", width: 3 }, objectName: "end" });
 arrow(s, 9.5, R3 + 0.37, 9.9, R3 + 0.37);
 text(s, "Green: local, deterministic (System 1) · Blue: cloud, advisory only (System 2) · Dashed: optional", 10.4, R3 - 0.05, 2.35, 0.95, { fontSize: 11, color: MUTED });
-notes(s, "Chaitanya", "Follow the arrows. The farmer gives a photo and the crop name. Grounding DINO finds boxes, SAM 2 draws masks; a weak mask is re-prompted once with a point. The plant rules then judge every green patch. The yellow diamond is the gate: only patches that pass every check are marked, and the crop pixels are cut out; everything else is withheld with a reason. The dashed blue path is the optional escalation agent: it can only advise, the gate still decides. If weeds were found, System 2 names the weed and looks up the ICAR row; with no row it says 'ask your agriculture officer'. The last box is the farmer: he decides. This is VisionWorkflowRunner.run in src/workflow.py.");
+notes(s, "Chaitanya", "Follow the arrows. The farmer gives a photo and the crop name. Grounding DINO finds boxes, SAM 2 draws masks; a weak mask is re-prompted with a point, at most twice. The plant rules then judge every green patch. The yellow diamond is the gate: only patches that pass every check are marked, and the crop pixels are cut out; everything else is withheld with a reason. The dashed blue path is the optional escalation agent: it can only advise, the gate still decides. If weeds were found, System 2 names the weed and looks up the ICAR row; with no row it says 'ask your agriculture officer'. The last box is the farmer, who decides. This is VisionWorkflowRunner.run in src/workflow.py.");
 
 // ════════════════════════════════════════ 9 Sequence diagram
 s = slide("CONTENT_ALT", "Proposed system");
@@ -435,7 +435,7 @@ eyebrow(s, "Proposed system · decision logic and mathematical model");
 s.addText("The whole decision in four formulas", TT());
 const eqs = [
   ["eq_veg.png", 2.9, "Plants: excess green ExG = 2G − R − B, Otsu threshold per photo " + cite("woebbecke1995color") + "; patches = connected components"],
-  ["eq_rules.png", 2.44, "Plant rules f(P): crop if in a crop mask or on the row; weed if < ¼ of the median crop plant or off the row; else unsure"],
+  ["eq_rules.png", 2.44, "Plant rules f(P), first match wins: crop if ≥ 30% inside a crop mask or on the row; if the photo has crop masks, weed if < ¼ of the median crop plant, else unsure; with no crop masks, off the row = weed"],
   ["eq_gate.png", 3.43, "Gate: mark mask i only if its label names a weed, not the crop, score ≥ 0.70, quality ≥ 0.85, size ≤ 50%; whole map ≤ 85%"],
   ["eq_metrics.png", 11.13, "Metrics: crop wrongly marked = crop ∩ marked / crop; weed recall = weed ∩ marked / weed (pixels, pooled)"],
 ];
@@ -448,7 +448,7 @@ eqs.forEach(([f, ar, cap], i) => {
   text(s, cap, x + 0.2, y + 1.62, 5.55, 0.65, { fontSize: 12 });
 });
 note(s, "Escalation agent (optional): odds product of each source's measured accuracy; “weed” needs P ≥ 0.85, so one source alone never decides.", 6.62);
-notes(s, "Chaitanya", "Go fast here: one sentence per box. One: plant pixels are found by the excess-green index with an automatic Otsu threshold. Two: each green patch gets a verdict by four ordered rules. Three: the gate is a single AND of simple checks. Four: the metrics are pooled pixel ratios, crop wrongly marked and weed recall. Only if asked, derive one: e.g. the agent's worked example, Clef 0.70 and Qwen 0.80 both saying weed: odds 2.33 x 4 = 9.33, P = 0.90, above 0.85, so weed; one source alone tops out at 0.80. Report Chapter 5 has every symbol.");
+notes(s, "Amit", "Go fast here: one sentence per box. One: plant pixels are found by the excess-green index with an automatic Otsu threshold. Two: each green patch gets a verdict by four ordered rules. Three: the gate is a single AND of simple checks. Four: the metrics are pooled pixel ratios, crop wrongly marked and weed recall. Only if asked, derive one: e.g. the agent's worked example, Clef 0.70 and Qwen 0.80 both saying weed: odds 2.33 x 4 = 9.33, P = 0.90, above 0.85, so weed; one source alone tops out at 0.80. Report Chapter 5 has every symbol.");
 
 // ════════════════════════════════════════ 14 GUI 1
 pres.addSection({ title: "Implementation" });
@@ -470,7 +470,7 @@ const gx = M + 2.32 + 4.4 * 1840 / 1632 + 0.3, gw = W - M - gx;
   text(s, b, gx + 0.55, y + 0.36, gw - 0.55, 0.85, { fontSize: 13 });
 });
 note(s, "Streamlit app (app/app.py), real Grounding DINO + SAM 2 on an RTX 5050 laptop, 7 Dec 2026, photo X2-170-0.", 6.62);
-notes(s, "Amit", "Screenshot of a real run, not mock mode. In the sidebar the farmer or demonstrator sets real mode and the crop. On top, a REAL OUTPUT banner, and here also a yellow warning: no plant was recognised as sugar beet, because the detector boxed the whole photo. The app tells the farmer to check before using the map; it does not hide its uncertainty. The numbers: 1.8% of the field is marked, 47 weed patches. The app's 'saved' figure includes the 10-pixel buffer, which is why it differs from the 98.2% on the previous slide.");
+notes(s, "Sahil", "Screenshot of a real run, not mock mode. In the sidebar the farmer or demonstrator sets real mode and the crop. On top, a REAL OUTPUT banner, and here also a yellow warning: no plant was recognised as sugar beet, because the detector boxed the whole photo. The app tells the farmer to check before using the map; it does not hide its uncertainty. The numbers: 1.8% of the field is marked, 47 weed patches. The app's 'saved' figure includes the 10-pixel buffer, which is why it differs from the 98.2% on the previous slide.");
 
 // ════════════════════════════════════════ 15 GUI 2 farmer-facing
 s = slide("CONTENT_ALT", "Implementation");
@@ -484,7 +484,7 @@ text(s, [
   { text: "green", options: { bold: true, color: C.accent1 } }, { text: " protected crop · " },
   { text: "yellow", options: { bold: true, color: "B7950B" } }, { text: " left alone. Sugar beet has no ICAR row, so System 2 prescribes nothing and says so; the Marathi summary repeats the warning." },
 ], fx, 1.68 + (W - M - fx) * 1040 / 2000 + 0.2, W - M - fx, 1.2, { fontSize: 14 });
-notes(s, "Amit", "Left: the 'show every plant' view, the farmer sees every verdict, red marked, green protected, yellow left alone. Right: System 2. For sugar beet the ICAR bulletin has no herbicide row, so the system prescribes nothing and says 'no statutory evidence'; it never invents a dose. Below, the summary in Marathi (also Hindi and English), written by Qwen from the result, with the warning repeated and the safety sentence fixed in code. The GeoJSON button exports the marked patches for a map tool.");
+notes(s, "Sahil", "Left: the 'show every plant' view, the farmer sees every verdict, red marked, green protected, yellow left alone. Right: System 2. For sugar beet the ICAR bulletin has no herbicide row, so the system prescribes nothing and says 'no statutory evidence'; it never invents a dose. Below, the summary in Marathi (also Hindi and English), written by Qwen from the result, with the warning repeated and the safety sentence fixed in code. The GeoJSON button exports the marked patches for a map tool.");
 
 // ════════════════════════════════════════ 16 Results headline
 pres.addSection({ title: "Results" });
@@ -527,7 +527,7 @@ boxCard(s, M, 4.95, 3.9, 1.55, "Why ¼", "Area ¼ = width ½: a weed less than h
 boxCard(s, 4.72, 4.95, 3.9, 1.55, "What the sweep shows", "Weeds caught by this rule are tiny, so any factor ≥ 0.10 finds them; bigger factors only add beet pieces.", C.accent2, 13.5);
 boxCard(s, 8.83, 4.95, 3.9, 1.55, "Not tuned", "Dev set: identical results for every factor 0.10–0.50. We did not re-pick from held-out data.", C.accent3, 13.5);
 note(s, "scripts/experiment_quarter_median.py, 7 Dec 2026; 0.25 reproduces the published headline exactly. docs/results/quarter_median_sweep_20261207.md", 6.62);
-notes(s, "Sahil", "Prof. Dalvi asked why one quarter. Rule 3 says: a patch off the row, smaller than a quarter of the median beet in the same photo, is a weed. A quarter of the area is half the width, so it means 'clearly smaller'. We fixed it before testing and, after the review, swept it from 0 to 1.5 on the same detections. Left: weed recall is flat at 77.9% from 0.10 to 1.5, because the weeds this rule catches are tiny. Right: crop wrongly marked rises from 8.4% to 10.7% as the factor grows, because bigger factors start catching pieces of beets. So the number only matters for safety, smaller is safer, and 0.25 sits on a flat part. On the development set, 0.10 to 0.50 give identical results, so it was not tuned. If asked 'why not pick 0.10 now?': that would tune on the test set; it is listed as future work, to confirm on new photos.");
+notes(s, "Amit", "Prof. Dalvi asked why one quarter. Rule 3 says: a patch off the row, smaller than a quarter of the median beet in the same photo, is a weed. A quarter of the area is half the width, so it means 'clearly smaller'. We fixed it before testing and, after the review, swept it from 0 to 1.5 on the same detections. Left: weed recall is flat at 77.9% from 0.10 to 1.5, because the weeds this rule catches are tiny. Right: crop wrongly marked rises from 8.4% to 10.7% as the factor grows, because bigger factors start catching pieces of beets. So the number only matters for safety, smaller is safer, and 0.25 sits on a flat part. On the development set, 0.10 to 0.50 give identical results, so it was not tuned. If asked 'why not pick 0.10 now?': that would tune on the test set; it is listed as future work, to confirm on new photos.");
 
 // ════════════════════════════════════════ 18 VLM vs Clef comparison
 s = slide("CONTENT", "Results");
@@ -546,7 +546,7 @@ s.addChart(pres.charts.BAR, [
 text(s, "Correct of 16: Qwen (Groq) 12 · Clef 10 · row rule 11 · Qwen (Cloudflare) 8", M, 6.1, 7.0, 0.4, { fontSize: 13.5, bold: true, color: C.text1 });
 boxCard(s, 7.95, 1.8, 4.78, 2.35, "Interpretation", "Best single source: 12 of 16, and it still calls a beet a weed. The same Qwen model scores 12 on Groq and 8 on Cloudflare, so trust must be measured per provider. This agrees with Nasir et al. " + cite("nasir2026vlmweed") + ".", C.accent2, 13.5);
 boxCard(s, 7.95, 4.3, 4.78, 2.2, "Escalation agent (RQ2)", "Reviewed 50 withheld plants in the beet photos: 0 called weed, 13 crop, 37 unsure. Safe (never approved a beet) but adds no weeds; kept off by default.", C.accent3, 13.5);
-notes(s, "Sahil", "We cut 16 labelled plant patches from sugar beet photos (10 beets, 6 weeds) and gave them to each source. Green bars: beets correctly called crop, orange: weeds correctly called weed. The Qwen 3.8 vision-language model on Groq is best with 12 of 16; Clef Flash 10; our plain row rule, with no model at all, 11. The same Qwen model on Cloudflare only 8, and it called 5 of 10 beets weeds: the provider matters. Interpretation: no source is reliable enough to mark alone, which is exactly why our agent needs two sources to agree with P at least 0.85, and why in practice it never called a weed. Safe, not effective. These are beet-only counts; the report's 16/20 etc. include 4 cotton weed patches.");
+notes(s, "Amit", "We cut 16 labelled plant patches from sugar beet photos (10 beets, 6 weeds) and gave them to each source. Green bars: beets correctly called crop, orange: weeds correctly called weed. The Qwen 3.8 vision-language model on Groq is best with 12 of 16; Clef Flash 10; our plain row rule, with no model at all, 11. The same Qwen model on Cloudflare only 8, and it called 5 of 10 beets weeds: the provider matters. Interpretation: no source is reliable enough to mark alone, which is exactly why our agent needs two sources to agree with P at least 0.85, and why in practice it never called a weed. Safe, not effective. These are beet-only counts; the report's 16/20 etc. include 4 cotton weed patches.");
 
 // ════════════════════════════════════════ 19 Conclusion + future scope
 pres.addSection({ title: "Conclusion" });
