@@ -5,6 +5,8 @@ Five-step walkthrough figure for the FYP deck (slide 17): one photo through the 
         --image data/outputs/test_photos/beet_X2-30-0.png --crop "sugar beet" \
         --output docs/slides/fyp_assets/walkthrough.png
 
+Add --panels-dir DIR to also save each panel full size (used by the 20-slide deck, 7 Dec).
+
 Panels: 1 photo, 2 Grounding DINO boxes, 3 SAM 2 masks, 4 plant verdicts (the app's
 "every plant" view), 5 the spray map the safety gate approved. Real models only: the
 script stops if either model runs in mock mode. Prints the numbers shown in the panels.
@@ -31,6 +33,11 @@ def main() -> None:
     ap.add_argument("--image", required=True)
     ap.add_argument("--crop", default="sugar beet")
     ap.add_argument("--output", default="docs/slides/fyp_assets/walkthrough.png")
+    ap.add_argument(
+        "--panels-dir",
+        default=None,
+        help="also save each panel full size (input, boxes, masks, verdicts, map)",
+    )
     args = ap.parse_args()
 
     import matplotlib
@@ -63,7 +70,9 @@ def main() -> None:
     verdicts, counts = plant_verdict_image(img, state)
     tint = arr.copy()
     tint[sprayed] = 0.4 * tint[sprayed] + 0.6 * np.array((220, 40, 40))
-    spray_img = outline_masks(Image.fromarray(tint.astype(np.uint8)), [sprayed], color=(255, 0, 255))
+    spray_img = outline_masks(
+        Image.fromarray(tint.astype(np.uint8)), [sprayed], color=(255, 0, 255)
+    )
 
     total = max(1, sum(counts.values()))
     spray_pct = 100.0 * sprayed.sum() / (w * h)
@@ -94,6 +103,12 @@ def main() -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
     plt.savefig(out, dpi=110, bbox_inches="tight", facecolor="white")
     print(f"saved {out}")
+    if args.panels_dir:
+        panel_dir = Path(args.panels_dir)
+        panel_dir.mkdir(parents=True, exist_ok=True)
+        for name, p in zip(["1_input", "2_boxes", "3_masks", "4_verdicts", "5_map"], panels):
+            p.save(panel_dir / f"{name}.png")
+        print(f"saved panels in {panel_dir}")
     print("boxes:", [(b["label"], round(b["score"], 2)) for b in boxes])
     print("masks:", len(masks), "| verdict pixel counts:", counts)
     print(f"sprayed {spray_pct:.2f}% of the photo")
@@ -109,11 +124,21 @@ def main() -> None:
         if not path.exists():
             continue
         entries = json.loads(path.read_text()).get("items", [])
-        entry = next((e for e in entries if e["image_id"] == name or Path(e["image_path"]).name == name.split("_", 1)[-1]), None)
+        entry = next(
+            (
+                e
+                for e in entries
+                if e["image_id"] == name or Path(e["image_path"]).name == name.split("_", 1)[-1]
+            ),
+            None,
+        )
         if entry:
             veg = vegetation_mask(np.asarray(img))
             crop_px, weed_px, crop_objs, weed_objs = ground_truth_masks(entry["annotations"], veg)
-            print(f"official labels ({manifest}):", spray_metrics(sprayed, crop_px, weed_px, crop_objs, weed_objs))
+            print(
+                f"official labels ({manifest}):",
+                spray_metrics(sprayed, crop_px, weed_px, crop_objs, weed_objs),
+            )
             break
 
 

@@ -10,6 +10,10 @@
 #set text(9.6pt)
 #set par(justify: false)
 
+#warn(title: "Superseded for the 10 Dec presentation (note added 7 Dec)")[
+  After the 7 Dec review the deck has *20 slides* and a new speaker split. Slide numbers and the split in this guide refer to the old 30-slide deck. For the talk, use *guide 15* (`docs/guides/15_Final_Presentation_10Dec.pdf`). The presentation is now on Thu 10 Dec, 10:00.
+]
+
 = The plan on one page
 
 *What we are presenting.* AgriAgent is a *research prototype that answers three questions*: can modern vision-language models tell weeds from crop without training (RQ1: no, the labels fail), does a model-based agent help (RQ2: safe, but it found no extra weeds), and what makes the system usable (RQ3: four plant rules behind a deterministic safety gate, giving 77.9% of weed pixels sprayed at 8.8% crop on 90 unseen photos). The build is finished: no new features before 8 Dec.

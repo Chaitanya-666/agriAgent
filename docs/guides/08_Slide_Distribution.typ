@@ -10,6 +10,10 @@
 #set text(9.6pt)
 #let gh(path) = link("https://github.com/Chaitanya-666/agriAgent/blob/chaitanya/blackbook-latex/" + path)[GitHub]
 
+#warn(title: "Superseded for the 10 Dec presentation (note added 7 Dec)")[
+  After the 7 Dec review the deck has *20 slides* and a new speaker split. Slide numbers and the split in this guide refer to the old 30-slide deck. For the talk, use *guide 15* (`docs/guides/15_Final_Presentation_10Dec.pdf`). 
+]
+
 = The files
 #table(
   columns: (auto, 1fr, auto),

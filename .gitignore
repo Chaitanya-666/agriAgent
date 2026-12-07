@@ -60,3 +60,6 @@ EXTERNALTEMPLATE/
 # Conference paper (AICCoNS 2027): kept out of the public repo until it is accepted,
 # so the similarity check does not match our own public copy. Private copy: the team depot.
 docs/paper/
+
+# iThenticate similarity / AI-writing reports from Prof. Dhore (private; never commit)
+plagarismcheck/

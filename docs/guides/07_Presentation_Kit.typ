@@ -93,6 +93,10 @@ Running late? Drop to one sentence on 14, 18, 19, 23, 25. Never skip 12, 13, 21,
 #set par(leading: 0.62em)
 
 // ─────────────────────────── SLIDE BY SLIDE ───────────────────────────
+#warn(title: "Superseded for the 10 Dec presentation (note added 7 Dec)")[
+  After the 7 Dec review the deck has *20 slides* and a new speaker split. Slide numbers and the split in this guide refer to the old 30-slide deck. For the talk, use *guide 15* (`docs/guides/15_Final_Presentation_10Dec.pdf`). The content explanations here still hold.
+]
+
 = The talk, slide by slide
 #text(9pt, fill: muted)[Say it in your own words; the lines below are the safe version. Speaker notes in
 PowerPoint (View → Notes) hold the same hints. "Book" = page in the printed black book.]
