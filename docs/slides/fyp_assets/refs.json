@@ -49,5 +49,9 @@
  "data_cottonweeddet3": "A. Rahman, Y. Lu, and H. Wang, “CottonWeedDet3: A 3-class weed detection dataset for cotton cropping systems,” Kaggle dataset, 2022, accessed: Oct. 17, 2026. [Online]. Available: https://www.kaggle.com/datasets/yuzhenlu/cottonweeddet3",
  "doc_transformers": "Hugging Face, “Transformers documentation: Grounding DINO and SAM 2 model pages,” 2026, accessed: Oct. 17, 2026. [Online]. Available: https://huggingface.co/docs/transformers/",
  "doc_groq": "Groq, “GroqCloud documentation,” 2026, model qwen/qwen3.8-27b. Accessed: Oct. 17, 2026. [Online]. Available: https://console.groq.com/docs",
- "doc_streamlit": "Snowflake Inc., “Streamlit documentation, version 1.66,” 2026, accessed: Nov. 7, 2026. [Online]. Available: https://docs.streamlit.io/"
+ "doc_streamlit": "Snowflake Inc., “Streamlit documentation, version 1.66,” 2026, accessed: Nov. 7, 2026. [Online]. Available: https://docs.streamlit.io/",
+ "gharde2018weedloss": "Y. Gharde, P. K. Singh, R. P. Dubey, and P. K. Gupta, “Assessment of yield and economic losses in agriculture due to weeds in India,” Crop Protection, vol. 107, pp. 12–18, May 2018, doi: 10.1016/j.cropro.2018.01.007.",
+ "maity2026weedindia": "A. Maity, D. Paul, P. Govindasamy et al., “Weed management scenario and prospects of herbicide tolerant crop technology in India,” Frontiers in Agronomy, vol. 8, Feb. 2026, doi: 10.3389/fagro.2026.1741164.",
+ "deere2024seespray": "Deere & Company, “See & Spray customers see 59% average herbicide savings in 2024,” news release, Sep. 18, 2024. Accessed: Dec. 7, 2026. [Online]. Available: https://www.deere.com/en/news/all-news/see-spray-herbicide-savings/",
+ "un2015sdg": "United Nations General Assembly, “Transforming our world: the 2030 Agenda for Sustainable Development,” Resolution A/RES/70/1, Oct. 2015. [Online]. Available: https://sdgs.un.org/2030agenda"
 }
